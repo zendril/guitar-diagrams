@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Connect neighboring CAGED positions with short guitar phrases, suggested fingering, and guided hand shifts.">
+  <title>Box transitions · Guitar diagrams</title>
+  <link rel="stylesheet" href="src/styles.css?v=6">
+  <link rel="stylesheet" href="src/practice.css?v=2">
+  <link rel="stylesheet" href="src/transitions.css?v=1">
+  <script defer src="src/diagram-data.js?v=6"></script>
+  <script defer src="src/render.js?v=6"></script>
+  <script defer src="src/practice-engine.js?v=1"></script>
+  <script defer src="src/transitions-engine.js?v=1"></script>
+  <script defer src="src/transitions-render.js?v=1"></script>
+  <script defer src="src/transitions.js?v=1"></script>
+</head>
+<body class="practice-page transitions-page">
+  <a class="skip-link" href="#crossing">Skip to crossing</a>
+  <nav class="page-nav" aria-label="Primary">
+    <a href="index.html#map">Diagrams</a>
+    <a href="circle-of-fifths.html">Circle of fifths</a>
+    <a href="chord-playground.html">Chord playground</a>
+    <a href="index.html#cheat-sheet">Theory cheat sheet</a>
+    <a href="practice.html" id="practice-return">Practice room</a>
+    <a href="box-transitions.html" aria-current="page">Box transitions</a>
+  </nav>
+  <main class="practice-shell">
+    <header class="practice-hero transition-hero">
+      <div><p class="eyebrow">Box transitions · One phrase, two positions</p>
+        <h1>Give every box a way out.</h1>
+        <p class="practice-lede">Learn a short crossing. Make the return trip. Then use the same connection in your own solo.</p>
+      </div>
+      <span class="same-key-tag">Keep the tonic. Move the phrase.</span>
+    </header>
+
+    <section class="transition-settings" aria-label="Transition setup">
+      <label class="select-control" for="transition-tonic">Tonic / root<select id="transition-tonic"></select></label>
+      <label class="select-control" for="transition-mode">Scale / mode<select id="transition-mode"></select></label>
+      <label class="select-control" for="transition-notes">Note palette<select id="transition-notes"><option value="pentatonic">Pentatonic core</option><option value="full">Full mode · 7 notes</option></select></label>
+      <label class="select-control" for="transition-labels">Marker labels<select id="transition-labels"><option value="names">Note names</option><option value="degrees">Intervals</option></select></label>
+      <p id="transition-summary" class="transition-summary"></p>
+    </section>
+
+    <nav class="pair-navigation" aria-label="Neighboring boxes" id="pair-navigation"></nav>
+
+    <section class="crossing-card" id="crossing" aria-labelledby="crossing-title">
+      <header class="crossing-heading"><div><p class="eyebrow" id="crossing-context"></p><h2 id="crossing-title">Connect two boxes</h2></div><div class="route-choices" id="route-choices" role="group" aria-label="Choose a crossing"></div></header>
+      <div class="stage-choices" role="group" aria-label="Practice stage">
+        <button type="button" data-stage="learn" aria-pressed="true"><span>01</span> Learn the crossing</button>
+        <button type="button" data-stage="return" aria-pressed="false"><span>02</span> Make the return trip</button>
+        <button type="button" data-stage="improvise" aria-pressed="false"><span>03</span> Improvise</button>
+      </div>
+      <p id="stage-instruction" class="stage-instruction"></p>
+      <div class="crossing-legend" id="crossing-legend"></div>
+      <div class="step-controls board-stepper" id="board-stepper"><button type="button" id="previous-step">← Previous note</button><button type="button" id="next-step">Next note →</button><span id="step-status" role="status"></span></div>
+      <div id="transition-board" class="transition-board" tabindex="0" role="region" aria-label="Scrollable connected fretboard"></div>
+      <div class="board-toolbar"><p>High e at the top · frets increase to the right · shared notes belong to both boxes</p><button type="button" id="toggle-route" aria-pressed="false">Hide route</button></div>
+
+      <div class="crossing-detail-grid">
+        <section class="shift-card" aria-labelledby="shift-heading"><p class="eyebrow" id="shift-eyebrow">The hand shift</p><h3 id="shift-heading"></h3><p id="shift-instruction"></p><p id="landing-instruction"></p></section>
+        <section class="route-guide" id="route-guide" aria-label="Phrase guide">
+          <div class="route-guide-heading"><h3>Play the phrase</h3><span>One note per beat</span></div>
+          <div id="transition-tab" class="transition-tab" tabindex="0" role="region" aria-label="Crossing tablature"></div>
+          <p class="tab-help">TAB numbers = frets · LH = fretting-hand finger · / = slide up · \ = slide down · ~ = hold. Count two bars of 4/4.</p>
+          <div id="note-steps" class="note-steps" role="group" aria-label="Step through the phrase"></div>
+          <p class="finger-help">Suggested fingers: 1 index · 2 middle · 3 ring · 4 little · 0 open. Release and re-fret when one finger changes strings; these are single notes, not a chord.</p>
+        </section>
+        <section class="improvise-card" id="improvise-card" hidden><p class="eyebrow">Make it your own</p><h3>Two bars. One crossing.</h3><ol><li>Begin with a few notes in the starting box.</li><li>Move into the next box by the start of bar two.</li><li>Resolve to a highlighted tonic, then leave space.</li></ol><p>Change the rhythm or the notes. Keep the pulse through the shift. Reveal the route whenever you need a reminder.</p></section>
+      </div>
+      <footer class="crossing-footer"><div><button type="button" id="clean-crossing">Clean pass · 0 / 3</button><span id="crossing-progress" role="status">Repeat slowly until the hand shift feels familiar.</span></div><button type="button" class="primary-action" id="next-crossing">Next crossing →</button></footer>
+    </section>
+    <section class="transition-tips" aria-label="How to practise"><div><h2>Move the whole hand</h2><p>Keep the slide finger on the string and let your thumb follow. Land on the next beat; use a relaxed hand instead of reaching from the old position.</p></div><div><h2>Hear the same home note</h2><p>A box change keeps your tonic and mode intact. Use a tonic drone or repeat the root between phrases to keep the sound grounded.</p></div><div><h2>Connect another pair</h2><p>Try all three crossings up and back, then move to the next pair. Combine P1 → P2 and P2 → P3 into one longer phrase when both shifts feel comfortable.</p></div></section>
+    <footer class="practice-bottom"><p>P1–P5 use the same parent-major CAGED regions as your diagram. This page shows two neighboring regions at a time. Standard tuning: E A D G B e.</p><p>Count clean passes yourself; the page does not listen to your playing.</p></footer>
+    <noscript><p class="no-script">Enable JavaScript for the connected fretboard and generated phrases. Practise a short phrase in one box, shift along a string into its neighbor, and resolve to the same tonic.</p></noscript>
+  </main>
+</body>
+</html>

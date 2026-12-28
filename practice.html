@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A hands-on guitar practice room for note recall, connecting CAGED positions, pentatonic shapes, and finger control.">
+  <title>Practice room · Guitar diagrams</title>
+  <link rel="stylesheet" href="src/styles.css?v=6">
+  <link rel="stylesheet" href="src/practice.css?v=2">
+  <script defer src="src/diagram-data.js?v=6"></script>
+  <script defer src="src/render.js?v=6"></script>
+  <script defer src="src/practice-engine.js?v=1"></script>
+  <script defer src="src/practice.js?v=2"></script>
+</head>
+<body class="practice-page">
+  <a class="skip-link" href="#exercise">Skip to exercise</a>
+  <nav class="page-nav" aria-label="Primary">
+    <a href="index.html#map">Diagrams</a>
+    <a href="circle-of-fifths.html">Circle of fifths</a>
+    <a href="chord-playground.html">Chord playground</a>
+    <a href="index.html#cheat-sheet">Theory cheat sheet</a>
+    <a href="practice.html" aria-current="page">Practice room</a>
+    <a href="box-transitions.html" data-transition-link>Box transitions</a>
+  </nav>
+  <main class="practice-shell">
+    <header class="practice-hero">
+      <div><p class="eyebrow">From knowing the boxes to knowing the neck</p>
+        <h1>Make the fretboard familiar.</h1>
+        <p class="practice-lede">You know the shapes. Now find notes on demand, move between positions, and turn patterns into music.</p>
+      </div>
+      <div class="routine-intro"><span class="routine-duration">25<span>min</span></span><p>Five skills. Ten short drills.<br>A little of each, every session.</p></div>
+    </header>
+
+    <section class="practice-settings" aria-label="Practice setup">
+      <label class="select-control" for="practice-tonic">Tonic / root<select id="practice-tonic"></select></label>
+      <label class="select-control" for="practice-mode">Scale / mode<select id="practice-mode"></select></label>
+      <div class="key-context"><span class="small-label">Your note palette</span><strong id="scale-notes"></strong><span id="key-summary"></span></div>
+    </section>
+
+    <div class="practice-layout">
+      <aside class="practice-sidebar" aria-label="Practice routine">
+        <div class="routine-heading"><h2>Your session</h2><span id="progress-count">0 / 10</span></div>
+        <progress id="session-progress" value="0" max="10" aria-label="Completed exercises"></progress>
+        <nav id="drill-list" aria-label="Choose an exercise"></nav>
+        <button type="button" id="reset-session" class="quiet-button">Reset session progress</button>
+        <p class="sidebar-note" id="save-status">Progress is saved in this browser. Pick any drill, or work from top to bottom.</p>
+      </aside>
+
+      <article class="exercise-card" id="exercise" aria-labelledby="exercise-title">
+        <header class="exercise-heading">
+          <div><p class="eyebrow" id="exercise-category"></p><h2 id="exercise-title" tabindex="-1"></h2></div>
+          <span class="duration-tag" id="exercise-duration"></span>
+        </header>
+        <p class="exercise-purpose" id="exercise-purpose"></p>
+        <ol class="exercise-steps" id="exercise-steps"></ol>
+        <div id="exercise-workspace"></div>
+        <div class="finish-line"><span class="small-label">Aim for this</span><p id="exercise-goal"></p></div>
+        <details class="variation"><summary>Take it further</summary><p id="exercise-variation"></p></details>
+        <footer class="exercise-footer">
+          <button type="button" id="complete-drill" class="primary-action">Mark complete &amp; next</button>
+          <span id="completion-message" role="status"></span>
+        </footer>
+      </article>
+    </div>
+
+    <section class="practice-tools" aria-label="Practice timing tools">
+      <div class="timer-tool"><span class="small-label">Drill timer</span><span id="timer-value" role="timer" aria-label="Time remaining">03:00</span><button type="button" id="timer-toggle">Start timer</button><button type="button" id="timer-reset" class="quiet-button">Reset timer</button></div>
+      <div class="metronome-tool"><label for="tempo">Tempo <span class="muted">BPM</span></label><input id="tempo" type="number" min="40" max="200" step="1" value="60"><span class="beat-lights" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" id="metronome-toggle" aria-pressed="false">Start click</button></div>
+      <p id="tools-status" role="status">Start slowly. The click marks quarter notes; each drill tells you how many notes to play per click.</p>
+    </section>
+    <footer class="practice-bottom"><p>Standard tuning · E A D G B e · P1–P5 match the parent-major CAGED regions on your diagram. A position is a location, not a different mode.</p><p>Further study: <a href="https://www.justinguitar.com/guitar-lessons/fretboard-framework-mm-010" target="_blank" rel="noreferrer">JustinGuitar’s Fretboard Framework</a></p></footer>
+    <noscript><p class="no-script">Enable JavaScript to use the interactive drills. Try saying a note name, finding it on all six strings, then connecting two known positions along a single string.</p></noscript>
+  </main>
+</body>
+</html>

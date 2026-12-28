@@ -40,6 +40,36 @@ Select any of 12 major keys, all six boxes or an individual focus, major scale /
 
 Use **Next key in fifths** for the daily routine, **Export SVG** for a standalone vector diagram, or **Print / save PDF**. Selections have their own browser storage and URL parameters (`tonic`, `box`, `palette`, `labels`). The original five-box project data is untouched. No build step or network connection is needed. `node tests/verify-six-boxes.js` checks the source shapes, diagonal routes, pitch membership, root placement, and all 504 key/palette/focus/label combinations; it is included in `npm test`.
 
+## Practice room
+
+Open [practice.html](practice.html) for a separate, interactive 25-minute routine. It uses the diagram's existing theory and CAGED geometry; the main diagram page and its saved project are unchanged. No installation, build step, or network connection is required.
+
+Ten drills cover five skills:
+
+- **Note recall:** find a named note on a string, then practise naming a prompted fret. Choose the selected scale, natural notes, or all 12 notes; check answers and reveal locations on all six strings.
+- **Connecting positions:** follow a continuous single-string route through P1–P5 and jump directly between non-adjacent regions using tonic targets.
+- **Pentatonic recall:** hide and reveal the five-note core in each existing region, then carry the same interval phrase between regions. P1–P5 retain this project's CAGED labels rather than imposing a different pentatonic numbering system.
+- **Finger control:** practise finger-order variations and melodic groups of three, with an optional metronome and gradual tempo increases after three self-reported clean passes.
+- **Mode formulas:** quiz the altered degrees relative to major, then compare major and a selected mode on the same tonic. Ionian has no altered degrees, not necessarily no sharps or flats in its key; Dorian lowers 3 and 7.
+
+Choose any of 12 tonics and seven modes. Each drill has instructions, a concrete target, a variation, and a timer. The optional click uses browser audio, with quarter-note beats and an accent on beat 1. Timing pauses when the page is hidden. Completion, tonic, mode, and tempo are saved separately in this browser; answer scores are per drill visit. The page does not listen to or grade your guitar playing. Reset progress when starting a new session.
+
+The main page deliberately has no new navigation link; open `practice.html` directly or bookmark it. Practice has return links to the diagram and theory sheet, plus links to Box transitions.
+
+Verify the generated exercises and mode formulas with `node tests/verify-practice.js` (also included in `npm test`).
+
+## Box transitions
+
+Open [box-transitions.html](box-transitions.html), or choose **Connect two boxes** under **Connect the neck** in Practice. The link carries your selected tonic and mode; the return link carries them back. The original diagram page, styles, data, and renderer are unchanged.
+
+Choose P1↔P2, P2↔P3, P3↔P4, or P4↔P5. Each pair offers three short phrases on two or three neighboring strings, using either the pentatonic core or full mode. The two colored contours retain the original CAGED geometry. Dashed note rings mark overlap, green rings mark the tonic, and arrows plus small sequence numbers show the crossing. Switch marker labels between note names and intervals.
+
+**Learn the crossing** gives suggested fingering, an explicit same-finger slide, TAB, and note-by-note highlighting. Every outbound phrase resolves to the selected tonic. **Make the return trip** reverses the same phrase and slide; the page identifies its last note and prompts a tonic resolution where needed. **Improvise** hides the path, sequence numbers, stepper, fingering, and TAB while retaining the two boxes and tonic targets. A manual three-pass counter helps you decide when to try another crossing. Changing the phrase or stage resets that counter.
+
+Use one note per beat and hold the landing through the end of two bars of 4/4. Finger numbers are suggestions using a consistent hand position on each side of the shift; move the whole hand during the slide. The full-mode palette allows the two additional color tones; Locrian's pentatonic palette remains this project's defined subset. URLs retain the selected key, pair, crossing, direction, palette, and marker labels. No build step or network connection is needed to open the local HTML file.
+
+Run `node tests/verify-transitions.js` to verify all 4,032 forward/return combinations, including scale membership, physical box membership, finger positions, same-finger slides, route hiding, and URL validation. This is also included in `npm test`.
+
 ## Open the editor
 
 Open `index.html` directly in a browser. No installation or build step is required. Use the top navigation to switch between the interactive fretboard and the printable theory cheat sheet; `index.html#cheat-sheet` opens the reference directly.
